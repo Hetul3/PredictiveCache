@@ -2,7 +2,12 @@
 set -eu
 
 port="${PCACHE_BENCH_PORT:-$((45000 + ($$ % 5000)))}"
-tmpdir="$(mktemp -d /private/tmp/predictivecache-bench-pg.XXXXXX)"
+pcache_tmp_root="${PCACHE_TMPDIR:-/tmp}"
+if [ ! -d "$pcache_tmp_root" ]; then
+	echo "temporary directory root does not exist: $pcache_tmp_root" >&2
+	exit 1
+fi
+tmpdir="$(mktemp -d "$pcache_tmp_root/predictivecache-bench-pg.XXXXXX")"
 
 cleanup() {
 	if [ -f "$tmpdir/data/postmaster.pid" ]; then

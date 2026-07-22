@@ -55,6 +55,9 @@ Prerequisites:
 - `initdb` and `pg_ctl` on `PATH` for the real PostgreSQL demo and integration tests.
 - No Docker or Colima requirement.
 
+The PostgreSQL scripts create disposable clusters under `/tmp`. Set
+`PCACHE_TMPDIR` to an existing short-path directory when `/tmp` is unavailable.
+
 Install the library:
 
 ```sh

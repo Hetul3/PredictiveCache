@@ -17,6 +17,9 @@ Docker is not required. From the repository root:
 ./scripts/run-demo.sh
 ```
 
+The script uses `/tmp` by default. Set `PCACHE_TMPDIR` to another existing
+short-path directory if needed.
+
 The script creates a disposable PostgreSQL cluster under the system temporary
 directory, runs [`postgres/main.go`](postgres/main.go), and removes the cluster.
 The program:
