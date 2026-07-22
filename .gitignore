@@ -13,6 +13,7 @@ Thumbs.db
 
 # Local agent instructions and tooling state
 AGENTS.md
+PROJECT_JOURNEY.md
 CLAUDE.md
 GEMINI.md
 .agents/
