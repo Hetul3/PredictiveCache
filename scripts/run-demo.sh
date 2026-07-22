@@ -1,0 +1,26 @@
+#!/bin/sh
+set -eu
+
+port="${PCACHE_DEMO_PORT:-$((50000 + ($$ % 5000)))}"
+tmpdir="$(mktemp -d /private/tmp/predictivecache-demo-pg.XXXXXX)"
+
+cleanup() {
+	if [ -f "$tmpdir/data/postmaster.pid" ]; then
+		pg_ctl -D "$tmpdir/data" -m fast stop >/dev/null
+	fi
+	rm -rf "$tmpdir"
+}
+trap cleanup EXIT INT TERM
+
+for command in initdb pg_ctl go; do
+	if ! command -v "$command" >/dev/null 2>&1; then
+		echo "required command is unavailable: $command" >&2
+		exit 1
+	fi
+done
+
+initdb -D "$tmpdir/data" --auth=trust --no-locale --encoding=UTF8 >/dev/null
+pg_ctl -D "$tmpdir/data" -o "-F -p $port -k $tmpdir" -l "$tmpdir/postgres.log" start >/dev/null
+
+PCACHE_DEMO_DATABASE_URL="host=$tmpdir port=$port dbname=postgres user=$(id -un) sslmode=disable" \
+	go run ./demo/postgres

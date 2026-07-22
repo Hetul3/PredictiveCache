@@ -1,0 +1,60 @@
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.fleet/
+.settings/
+.project
+*.code-workspace
+*.swp
+*.swo
+*~
+
+# Local agent instructions and tooling state
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+.agents/
+.codex/
+.claude/
+.cursor/
+.windsurf/
+.cursorrules
+.windsurfrules
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Go build, test, coverage, and profiling output
+/bin/
+/dist/
+/tmp/
+/.cache/
+go.work
+go.work.sum
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+coverage
+*.prof
+*.pprof
+*.log
+
+# PredictiveCache local metadata
+/.predictivecache/
+**/.predictivecache/
+**/metadata.sqlite
+**/metadata.sqlite-shm
+**/metadata.sqlite-wal
+**/metadata.sqlite.corrupt-*
+
+# Local benchmark output
+/benchmark-results/
